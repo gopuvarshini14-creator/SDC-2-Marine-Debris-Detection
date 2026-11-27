@@ -4,7 +4,7 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "8001:8000"
     volumes:
       - ./backend/storage:/app/storage
     environment:
@@ -15,7 +15,7 @@ services:
       - DEVICE=cpu
       - REDIS_URL=redis://redis:6379/0
       - USE_CELERY=false
-      - CORS_ORIGINS=http://localhost:3000
+      - CORS_ORIGINS=http://localhost:3001,http://127.0.0.1:3001
     depends_on:
       - redis
     restart: unless-stopped
@@ -36,15 +36,15 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "6381:6379"
     restart: unless-stopped
 
   frontend:
     build: ./frontend
     ports:
-      - "3000:3000"
+      - "3001:3001"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NEXT_PUBLIC_API_URL=http://localhost:8001
     depends_on:
       - backend
     restart: unless-stopped

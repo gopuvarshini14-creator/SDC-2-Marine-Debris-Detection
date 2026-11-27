@@ -61,8 +61,9 @@ export function MapView({ hotspots, showHeatmap = true }: { hotspots: Hotspot[];
     <div className="relative h-full w-full">
       <MapContainer center={center} zoom={hotspots.length ? 6 : 2} style={{ height: "100%", width: "100%" }}>
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          attribution='&copy; OpenStreetMap &copy; CARTO'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          maxZoom={19}
         />
         {showHeatmap && heatPoints.length > 0 && <HeatLayer points={heatPoints} />}
         {hotspots.map((h) => (

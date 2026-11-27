@@ -157,8 +157,8 @@ before relying on it for a real survey.
 ```bash
 docker compose up --build
 ```
-- Frontend: http://localhost:3000
-- Backend API docs (Swagger): http://localhost:8000/api/docs
+- Frontend: http://localhost:3001
+- Backend API docs (Swagger): http://localhost:8001/api/docs
 - The first account you register becomes an admin automatically.
 
 ## 3. Quickstart (manual / local dev)
@@ -169,7 +169,7 @@ cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8001
 ```
 The YOLO checkpoint loads from `MODEL_PATH` (defaults to
 `./models_weights/Vision transformer.pt`). First inference call will take a
@@ -182,7 +182,7 @@ npm install --legacy-peer-deps   # React 19 / Next 15 peer resolution
 cp .env.example .env.local
 npm run dev
 ```
-Visit http://localhost:3000.
+Visit http://localhost:3001.
 
 > `--legacy-peer-deps` is needed because some libraries haven't published
 > React-19-flagged peer ranges yet — this is a known, harmless npm resolution

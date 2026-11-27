@@ -44,14 +44,14 @@ class Settings(BaseSettings):
     DEVICE: str = os.getenv("DEVICE", "cpu")  # "cpu" or "cuda"
 
     # CORS
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGINS: str = "http://localhost:3001,http://127.0.0.1:3001"
 
     @property
     def cors_origins_list(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     # Redis / Celery (optional async processing - falls back to sync if unavailable)
-    REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+    REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6381/0")
     USE_CELERY: bool = os.getenv("USE_CELERY", "false").lower() == "true"
 
     class Config:
