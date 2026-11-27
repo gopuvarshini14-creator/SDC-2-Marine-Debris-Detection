@@ -329,19 +329,34 @@ cd Marine-Debris-Detection
 docker compose up --build
 ```
 
+This starts the backend, frontend, and Redis services.
+
 **Step 4: Access the application**
 
-| Component | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:8000 |
-| API Documentation | http://localhost:8000/api/docs |
+| Component | Local URL | Host Port |
+|---|---|---:|
+| Frontend (Next.js) | http://localhost:3001 | 3001 |
+| Backend API (FastAPI) | http://localhost:8001 | 8001 |
+| API Documentation | http://localhost:8001/api/docs | 8001 |
+| Redis | localhost:6381 | 6381 |
 
-Stop the application:
+The backend listens on port 8000 inside its container and is exposed as port 8001 on the host. Redis listens on port 6379 inside its container and is exposed as port 6381 on the host.
+
+**Step 5: Stop the application**
 
 ```bash
 docker compose down
 ```
+
+**Optional: Start with the Celery worker**
+
+Celery is disabled by default. To start the optional worker, first set `USE_CELERY=true` in the backend environment configuration, then run:
+
+```bash
+docker compose --profile celery up --build
+```
+
+The Celery worker connects to Redis using the internal Docker service address `redis://redis:6379/0`.
 
 ### Option 2: Manual Backend Setup
 
@@ -538,6 +553,21 @@ Important configuration values include:
 - `CORS_ORIGINS` – Allowed frontend origins.
 - `ANTHROPIC_API_KEY` – Optional LLM integration.
 - `NEXT_PUBLIC_API_URL` – Backend URL used by the frontend.
+
+### Docker Compose Configuration
+
+The Docker Compose configuration uses these host-to-container port mappings:
+
+| Service | Host Port | Container Port |
+|---|---:|---:|
+| Backend | 8001 | 8000 |
+| Frontend | 3001 | 3001 |
+| Redis | 6381 | 6379 |
+
+The frontend uses `http://localhost:8001` to communicate with the backend from the browser. Backend and Celery containers communicate with Redis through `redis:6379` on the Docker network.
+
+The backend model path is `./models_weights/vision_transformer.pt`. Ensure this file exists inside the backend image at the configured location. The optional Celery worker must use the same checkpoint filename.
+
 
 Use secure values for production deployment. Never upload actual API keys, passwords or secret credentials to GitHub.
 
